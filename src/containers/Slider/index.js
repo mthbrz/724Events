@@ -8,9 +8,13 @@ const Slider = () => {
   
   const { data } = useData();
   const [index, setIndex] = useState(0);
-  const byDateDesc = data?.focus.sort((evtA, evtB) =>
-    new Date(evtA.date) < new Date(evtB.date) ? -1 : 0
-  );
+
+  const byDateDesc = data?.focus
+  ? [...data.focus].sort((evtA, evtB) =>
+      new Date(evtA.date) < new Date(evtB.date) ? -1 : 0
+    )
+  : [];
+
   const nextCard = () => {
     setTimeout(
       () => setIndex(index < byDateDesc.length - 1 ? index + 1 : 0),
@@ -20,10 +24,10 @@ const Slider = () => {
   useEffect(() => {
     nextCard();
   });
+
   return (
     <div className="SlideCardList">
       {byDateDesc?.map((event, idx) => (
-        <>
           <div
             key={`slide-${event.title}-${event.date}`}
             className={`SlideCard SlideCard--${
@@ -39,23 +43,22 @@ const Slider = () => {
               </div>
             </div>
           </div>
+      ))}
           <div className="SlideCard__paginationContainer">
             <div className="SlideCard__pagination">
-              {byDateDesc.map((_, radioIdx) => (
-                <input
-                  key={event.id}
-                  type="radio"
-                  name="radio-button"
-                  checked={index === radioIdx}
-                  onChange={() => {
-                    setIndex(radioIdx);
-                  }}
-                />
-              ))}
+              {byDateDesc.map((paginationEvent, radioIdx) => (
+              <input
+key={`radio-${paginationEvent.id}-${paginationEvent.date}`}
+                type="radio"
+                name="radio-button"
+                checked={index === radioIdx}
+                onChange={() => {
+                  setIndex(radioIdx);
+                }}
+              />
+            ))}
             </div>
           </div>
-        </>
-      ))}
     </div>
   );
 };
