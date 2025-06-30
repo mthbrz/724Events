@@ -11,7 +11,7 @@ const Slider = () => {
 
   const byDateDesc = data?.focus
   ? [...data.focus].sort((evtA, evtB) =>
-      new Date(evtA.date) < new Date(evtB.date) ? -1 : 0
+      new Date(evtA.date) > new Date(evtB.date) ? -1 : 0
     )
   : [];
 
